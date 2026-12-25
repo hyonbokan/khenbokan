@@ -58,17 +58,6 @@ h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.015em; }
 .block { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .muted { color: var(--muted); font-size: 0.9375rem; }
 
-.pill {
-  flex: none;
-  padding: 0.6rem 1rem;
-  border: 2px solid;
-  border-radius: 99px;
-  background: none;
-  font-weight: 650;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-}
 
 .section-head {
   display: flex;
