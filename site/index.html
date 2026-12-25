@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khen Bo Kan, AI Engineer</title>
+<meta name="description" content="AI Engineer taking LLM agent products from design to production: runtime architecture, container isolation, fault recovery, and reproducible benchmarks.">
+<meta property="og:title" content="Khen Bo Kan, AI Engineer">
+<meta property="og:description" content="AI Engineer taking LLM agent products from design to production: runtime architecture, container isolation, fault recovery, and reproducible benchmarks.">
+<meta property="og:url" content="https://khenbokan.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+  } catch { /* storage blocked: follow system preference */ }
+</script>
+<link rel="preload" href="fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero wrap masthead">
+  <span class="name">Khen Bo Kan</span>
+  <nav aria-label="Contact and links">
+    <ul class="links">
+      <li><a class="icon" href="mailto:hyonbokan@gmail.com" aria-label="Email" title="Email">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M1.8 4.2 8 9l6.2-4.8"/></svg>
+      </a></li>
+      <li><a class="icon" href="https://github.com/hyonbokan" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+      </a></li>
+      <li><a class="icon" href="https://www.linkedin.com/in/khen-bo-kan-2909a716b/" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+      </a></li>
+      <li><button class="icon" type="button" id="theme" hidden>
+        <svg class="to-dark" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M13.6 9.9A6 6 0 0 1 6.1 2.4a6 6 0 1 0 7.5 7.5Z"/></svg>
+        <svg class="to-light" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg>
+      </button></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap intro">
+      <h1>AI Engineer taking LLM agent products from design to production</h1>
+      <div>
+        <p>I work on runtime architecture, container isolation, fault recovery, and reproducible benchmarks.</p>
+        <p>At Nethermind since July 2025, working on AuditAgent, used by Uniswap, Lido, CMTA, and UBS. Based in Daejeon, South Korea, working remotely.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="scan" id="scan" role="img" aria-label="Illustration of an AuditAgent scan. It builds context from the code, finds candidate issues with static analysis, context-driven analysis, multi-agent analysis, and agentic testing, then critiques them by merging duplicates and rejecting candidates that fail a second check.">
+        <svg></svg>
+        <div class="phase">
+          <p>AuditAgent builds context</p>
+          <div class="code"></div>
+        </div>
+        <div class="phase">
+          <p>finds candidates</p>
+          <div class="methods">
+            <div>Static analysis<span></span></div>
+            <div>Context-driven analysis<span></span></div>
+            <div>Multi-agent analysis<span></span></div>
+            <div>Agentic testing<span></span></div>
+          </div>
+        </div>
+        <div class="phase">
+          <p>critiques them</p>
+          <div class="verdicts"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="work" aria-labelledby="h-work">
+    <div class="section-head">
+      <h2 id="h-work">Work at Nethermind</h2>
+      <span class="muted">July 2025 to present</span>
+    </div>
+
+    <!-- data-marks: counts in drawing order, "count" or "count:style". Keep it in step with the project text. -->
+    <div class="items">
+      <article class="item">
+        <div>
+          <h3><a href="https://auditagent.nethermind.io/">AuditAgent</a></h3>
+          <p class="muted">Engineer on the team. Python, FastAPI, TypeScript, Next.js, MongoDB</p>
+          <p>An LLM agent system for smart-contract security, used by Uniswap, Lido, CMTA, and UBS. It detects 80% of high and medium vulnerabilities in human-audit backtests.</p>
+        </div>
+        <figure>
+          <div class="marks" style="--cols: 20" data-marks="80 20:open" aria-hidden="true"></div>
+        </figure>
+      </article>
+
+      <article class="item">
+        <div>
+          <h3>Orbit</h3>
+          <p class="muted">Led design and delivery. Part of AuditAgent, for large off-chain codebases</p>
+          <p>Repo mapping and auditing are separate: the user selects areas from the map, and parallel agents audit them under a shared budget. Each phase saves its progress for resuming scans.</p>
+        </div>
+        <figure>
+          <ol class="steps">
+            <li><div class="areas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>Map the repository</li>
+            <li><div class="areas choice" aria-hidden="true"><i></i><i class="picked"></i><i></i><i></i><i></i><i></i><i class="picked"></i><i class="picked"></i><i></i><i></i><i></i><i></i></div>The user selects areas</li>
+            <li><div class="parallel" aria-hidden="true"><i></i><i></i><i></i></div>Agents audit in parallel</li>
+          </ol>
+        </figure>
+      </article>
+
+      <article class="item">
+        <div>
+          <h3>Project memory</h3>
+          <p class="muted">Built the updater. Part of AuditAgent</p>
+          <p>The updater adds new context to persistent project memory and removes outdated details as code changes. It completed all 304 expected updates across 10 hand-graded test runs on real projects.</p>
+        </div>
+        <figure>
+          <div class="marks" style="--cols: 38; --gap: 2px; --fill: var(--green)" data-marks="304" aria-hidden="true"></div>
+        </figure>
+      </article>
+
+      <article class="item">
+        <div>
+          <h3>Agent runtime</h3>
+          <p class="muted">Redesigned the runtime. Part of AuditAgent, Docker, opencode</p>
+          <p>Each scan container has one shared, self-recovering server for its agents. It uses about 80% less memory than one process per agent.</p>
+        </div>
+        <figure>
+          <ul class="bars">
+            <li><span>One process per agent <b>100%</b></span><div class="bar" style="--value: 100%"></div></li>
+            <li><span>One shared server <b>about 20%</b></span><div class="bar" style="--value: 20%; --fill: var(--blue)"></div></li>
+          </ul>
+        </figure>
+      </article>
+
+      <article class="item">
+        <div>
+          <h3>Owner questions</h3>
+          <p class="muted">Built the workflow. Part of AuditAgent</p>
+          <p>The workflow surfaces key product and deployment questions affecting audit verdicts. With correct answers, internal benchmarks showed a net gain of 7 known vulnerabilities.</p>
+        </div>
+        <figure>
+          <div class="marks" style="--cols: 7; --gap: 6px; --fill: var(--orange); max-width: 16rem" data-marks="7" aria-hidden="true"></div>
+        </figure>
+      </article>
+
+      <article class="item">
+        <div>
+          <h3>InfraAgent</h3>
+          <p class="muted">Engineer on the team. Go, self-hosted</p>
+          <p>A security platform monitoring a company's systems for attack paths to its funds.</p>
+        </div>
+        <ul class="scope" aria-label="Systems covered">
+          <li>Cloud accounts</li>
+          <li>Code repositories</li>
+          <li>Websites</li>
+          <li>Crypto wallets</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="company" aria-labelledby="h-company">
+    <div class="wrap company-intro">
+      <h2 id="h-company">A simulated crypto company with 7 attack paths</h2>
+      <p>I designed and built this custody company for measuring the system access an AI agent needs for finding attack paths. It has over 1,000 assets.</p>
+    </div>
+    <div class="field" id="field" role="img" aria-label="Illustration of a simulated company with seven attack paths leading to its funds">
+      <canvas></canvas>
+      <div class="vault"><b>7</b><span>attack paths</span></div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="research" aria-labelledby="h-research">
+    <div class="section-head">
+      <h2 id="h-research">Research and projects</h2>
+      <span class="muted">Chungnam National University, 2023 to 2025, and personal work</span>
+    </div>
+
+    <article class="item">
+      <div>
+        <h3><a href="https://github.com/hyonbokan/BGP-LLaMA-webservice">BGP-LLaMA</a></h3>
+        <p class="muted">Master's thesis, 2025. PyTorch, Hugging Face, LoRA, React, Django</p>
+        <p>A 10-task benchmark for internet-routing (BGP) analysis with expert scoring by error type, and a LLaMA 2 13B model fine-tuned on 10,000 examples expanded from 100 hand-written ones. The fine-tuned model scores 91 out of 100.</p>
+      </div>
+      <figure>
+        <ul class="bars">
+          <li><span>Base LLaMA 2 <b>0</b></span><div class="bar" style="--value: 0%"></div></li>
+          <li><span>GPT-4o <b>71</b></span><div class="bar" style="--value: 71%"></div></li>
+          <li><span>Fine-tuned LLaMA 2 13B <b>91</b></span><div class="bar" style="--value: 91%; --fill: var(--plum)"></div></li>
+        </ul>
+      </figure>
+    </article>
+
+    <div class="small-items">
+      <article>
+        <h3><a href="https://ieeexplore.ieee.org/document/10583947">Mobile-LLaMA</a></h3>
+        <p class="muted">IEEE Network Magazine, 2024, first author</p>
+        <p>LLaMA 2 13B fine-tuned for network analysis in 5G networks. The paper is cited over 80 times.</p>
+      </article>
+      <article>
+        <h3><a href="https://github.com/hyonbokan/opencode-agent-pod">opencode-agent-pod</a></h3>
+        <p class="muted">Python, FastAPI, open source</p>
+        <p>An HTTP service running coding agents in fresh workspaces. Each request has its own budget and time limit.</p>
+      </article>
+      <article>
+        <h3>BGP incident triage agent</h3>
+        <p class="muted">Python, Docker, early work</p>
+        <p>A sandboxed agent investigating historical routing data without internet access. It found two past hijacks in all 3 scans and two harder incidents in 1 of 3.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="h-background">
+    <div class="section-head">
+      <h2 id="h-background">Background</h2>
+    </div>
+    <dl class="facts">
+      <div><dt>Education</dt><dd>MSc in Computer Engineering (Network and Security), Chungnam National University, 2025. GPA 4.25 out of 4.5.</dd></div>
+      <div><dt>Earlier degrees</dt><dd>MSc in Geology (2019) and BEng in Geological Engineering (2016), China University of Petroleum (Beijing).</dd></div>
+      <div><dt>Invited talks</dt><dd>Modern agentic systems, March 2026. LLMs and agentic systems, January 2026. Both at Chungnam National University.</dd></div>
+      <div><dt>Languages</dt><dd>English (IELTS 8.0), Russian (native), Mandarin Chinese (HSK 6), Korean (TOPIK 4).</dd></div>
+      <div><dt>Location</dt><dd>Daejeon, South Korea. Working remotely.</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="wrap contact">
+  <a href="mailto:hyonbokan@gmail.com">hyonbokan@gmail.com</a>
+</footer>
+
+<script>
+  for (const field of document.querySelectorAll("[data-marks]")) {
+    for (const run of field.dataset.marks.split(" ")) {
+      const [count, style] = run.split(":");
+      if (!/^\d+$/.test(count)) throw new Error(`data-marks: "${run}" is not "count" or "count:style"`);
+      for (let i = 0; i < Number(count); i++) {
+        const mark = document.createElement("i");
+        if (style) mark.className = style;
+        field.append(mark);
+      }
+    }
+  }
+
+  const root = document.documentElement;
+  const button = document.getElementById("theme");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const current = () => root.dataset.theme ?? (system.matches ? "dark" : "light");
+  const label = () => {
+    const next = current() === "dark" ? "light" : "dark";
+    button.dataset.next = next;
+    button.title = `Switch to ${next} mode`;
+    button.setAttribute("aria-label", button.title);
+    dispatchEvent(new Event("themechange"));
+  };
+
+  button.addEventListener("click", () => {
+    root.dataset.theme = current() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch { /* lasts for this visit only */ }
+    label();
+  });
+  system.addEventListener("change", label);
+  label();
+  button.hidden = false;
+</script>
+
+<script>
+  "use strict";
+  // First-screen illustration of an AuditAgent scan. The phases and methods follow the public post
+  // https://auditagent.nethermind.io/blog/how-ai-detects-smart-contract-vulnerabilities; the counts are examples.
+  {
+    const COLORS = ["--green", "--blue", "--orange", "--plum"]; // one per detection method, in page order
+    // Seconds. Each method's bar grows over its own range.
+    const READ = [0, 1.1];
+    const LINK = [0.6, 1.7];
+    const FOCUS = [1.6, 2];
+    const DETECT = [[2.2, 3.1], [2.2, 4.1], [2.2, 4.6], [2.5, 4.6]];
+    const MERGE = 4.8;
+    const CHECK = 6.2;
+    const END = 7.4;
+
+    // One entry per distinct issue: the methods that reported it, and whether it survives the check.
+    const ISSUES = [
+      [[0, 1], true], [[1, 2, 3], true], [[2], false], [[0], false], [[1], true],
+      [[2, 3], true], [[0, 1, 2], true], [[1], false], [[2], false], [[0], true],
+      [[1, 2], true], [[2], false], [[3], true], [[0], false], [[1, 2], false],
+      [[2], true], [[1, 3], true], [[0], false], [[3], true], [[0, 2], true],
+    ].map(([methods, kept]) => ({ methods, kept }));
+
+    // Two source files: indent and length of each line, as shares of the column width.
+    const FILES = [
+      [[0, 0.7], [0, 0.45], null, [0, 0.85], [0.12, 0.6], [0.12, 0.75], [0.24, 0.5], [0.12, 0.3], null, [0, 0.8], [0.12, 0.7], [0.12, 0.45], [0.24, 0.6], [0.12, 0.55]],
+      [[0, 0.55], null, [0, 0.9], [0.12, 0.5], [0.12, 0.8], [0.12, 0.35], null, [0, 0.75], [0.12, 0.65], [0.24, 0.6], [0.24, 0.4], [0.12, 0.5], null, [0, 0.6]],
+    ];
+    const LINKS = [[4, 2], [6, 7], [10, 4], [12, 9], [13, 13]]; // line in the first file, line in the second
+    const FOCUS_LINES = [2, 4, 9, 11]; // lines in the second file, one per method
+
+    const scan = document.getElementById("scan");
+    const svg = scan.querySelector("svg");
+    const phases = [...scan.querySelectorAll(".phase")];
+    const code = scan.querySelector(".code");
+    const tracks = [...scan.querySelectorAll(".methods span")];
+    const verdicts = scan.querySelector(".verdicts");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let time = calm ? END : 0;
+    let steps = [];
+
+    const clamp = (u) => Math.min(1, Math.max(0, u));
+    const ease = (u) => (u < 0.5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2);
+    const mix = (a, b, u) => a + (b - a) * u;
+    const during = (from, to, apply) => steps.push((t) => apply(clamp((t - from) / (to - from))));
+
+    function shape(name, className, attributes) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+      element.setAttribute("class", className);
+      set(element, attributes);
+      svg.append(element);
+      return element;
+    }
+    function set(element, attributes) {
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    }
+    function drawLine(className, d, from, to) {
+      const line = shape("path", className, { d, pathLength: 1 });
+      during(from, to, (u) => {
+        line.style.strokeDashoffset = 1 - ease(u);
+        line.style.visibility = u > 0 ? "visible" : "hidden";
+      });
+    }
+
+    function layout() {
+      svg.replaceChildren();
+      steps = [];
+      const origin = scan.getBoundingClientRect();
+      const boxOf = (element) => {
+        const { left, top, width, height } = element.getBoundingClientRect();
+        return { x: left - origin.left, y: top - origin.top, width, height };
+      };
+      const trackBoxes = tracks.map(boxOf);
+
+      const lineAt = drawCode(boxOf(code), trackBoxes[0]);
+      const holes = trackBoxes.map((box, method) => drawMethod(box, method, lineAt[method]));
+      drawVerdicts(boxOf(verdicts), holes);
+
+      [0, DETECT[0][0], MERGE].forEach((start, i) => {
+        during(start - 0.2, start + 0.2, (u) => (phases[i].firstElementChild.style.opacity = mix(0.4, 1, u)));
+      });
+      draw();
+    }
+
+    // Returns the point where each method picks up its line of code.
+    function drawCode(box, firstTrack) {
+      const rows = FILES[0].length;
+      const gap = box.width * 0.14;
+      const column = (box.width - gap) / 2;
+      const row = box.height / rows;
+      const middle = (line) => box.y + (line + 0.5) * row;
+      const start = (file, line) => box.x + file * (column + gap) + FILES[file][line][0] * column;
+      const end = (file, line) => start(file, line) + (FILES[file][line][1] - FILES[file][line][0] * 0.4) * column;
+
+      FILES.forEach((lines, file) =>
+        lines.forEach((line, i) => {
+          if (!line) return;
+          const bar = shape("rect", "ink", {
+            x: start(file, i), y: middle(i) - row * 0.24, height: row * 0.48, width: end(file, i) - start(file, i),
+          });
+          const readAt = mix(READ[0], READ[1] - 0.2, (i + file * 3) / (rows + 3));
+          const focused = file === 1 && FOCUS_LINES.includes(i);
+          let read = 0;
+          during(readAt, readAt + 0.2, (u) => (bar.style.opacity = read = mix(0.16, 0.42, u)));
+          if (focused) during(...FOCUS, (u) => (bar.style.opacity = mix(read, 1, u)));
+        }),
+      );
+
+      LINKS.forEach(([a, b], i) => {
+        const from = end(0, a) + 4;
+        const to = start(1, b) - 4;
+        const bend = (to - from) / 2;
+        const at = mix(LINK[0], LINK[1] - 0.4, i / (LINKS.length - 1));
+        drawLine("link", `M${from} ${middle(a)}C${from + bend} ${middle(a)} ${to - bend} ${middle(b)} ${to} ${middle(b)}`, at, at + 0.4);
+      });
+
+      const stacked = firstTrack.x < box.x + box.width;
+      return FOCUS_LINES.map((line) => (stacked ? null : { x: end(1, line) + 4, y: middle(line) }));
+    }
+
+    // Returns a function giving the box of each candidate found by this method.
+    function drawMethod(box, method, source) {
+      const [from, to] = DETECT[method];
+      const color = `var(${COLORS[method]})`;
+      if (source) {
+        const y = box.y + box.height / 2;
+        const bend = (box.x - source.x) / 2;
+        drawLine("link", `M${source.x} ${source.y}C${source.x + bend} ${source.y} ${box.x - bend} ${y} ${box.x} ${y}`, from - 0.35, from);
+      }
+
+      const bar = shape("rect", "", { x: box.x, y: box.y, height: box.height, width: 0 });
+      bar.style.fill = color;
+      during(from, to, (u) => bar.setAttribute("width", box.width * u));
+
+      const total = ISSUES.filter(({ methods }) => methods.includes(method)).length;
+      const size = Math.min(box.height * 0.44, (box.width / total) * 0.6);
+      const holes = Array.from({ length: total }, (_, i) => {
+        const center = ((i + 0.5) / total) * box.width;
+        const hole = { x: box.x + center - size / 2, y: box.y + (box.height - size) / 2, width: size, height: size };
+        const mark = shape("rect", "hole", hole);
+        const foundAt = mix(from, to, (center + size / 2) / box.width);
+        during(foundAt, foundAt + 0.12, (u) => (mark.style.opacity = u));
+        return hole;
+      });
+      return () => holes.shift();
+    }
+
+    function drawVerdicts(box, nextHole) {
+      const { cell, columns } = [4, 5, 10]
+        .map((n) => ({ columns: n, cell: Math.min(box.width / n, box.height / Math.ceil(ISSUES.length / n)) }))
+        .reduce((best, option) => (option.cell > best.cell ? option : best));
+      const size = cell * 0.82;
+      let rejected = 0;
+
+      ISSUES.forEach(({ methods, kept }, i) => {
+        const x = box.x + (i % columns) * cell;
+        const y = box.y + Math.floor(i / columns) * cell;
+        const checkAt = kept ? null : CHECK + 0.12 * rejected++;
+
+        // Every report of the same issue becomes one slice of the same square.
+        methods.forEach((method, slice) => {
+          const from = nextHole[method]();
+          const to = { x: x + (slice * size) / methods.length, y, width: size / methods.length, height: size };
+          const piece = shape("rect", "", from);
+          piece.style.fill = `var(${COLORS[method]})`;
+          const leaveAt = MERGE + i * 0.03;
+          during(leaveAt, leaveAt + 0.65, (u) => {
+            piece.style.visibility = u > 0 ? "visible" : "hidden";
+            set(piece, Object.fromEntries(Object.keys(to).map((key) => [key, mix(from[key], to[key], ease(u))])));
+          });
+          if (!kept) during(checkAt, checkAt + 0.25, (u) => (piece.style.opacity = 1 - u));
+        });
+
+        if (kept) return;
+        const d = `M${x + 1.5} ${y + 1.5}h${size - 3}v${size - 3}h${3 - size}zM${x + 1.5} ${y + size - 1.5}L${x + size - 1.5} ${y + 1.5}`;
+        const mark = shape("path", "rejected", { d });
+        during(checkAt, checkAt + 0.25, (u) => (mark.style.opacity = u));
+      });
+    }
+
+    function draw() {
+      for (const step of steps) step(time);
+    }
+
+    function play() {
+      let last = performance.now();
+      const frame = (now) => {
+        time = Math.min(END, time + Math.min(50, now - last) / 1000);
+        last = now;
+        draw();
+        if (time < END) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+
+    layout();
+    document.fonts.ready.then(layout);
+    addEventListener("resize", layout);
+    if (!calm) {
+      new IntersectionObserver(
+        ([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          observer.disconnect();
+          play();
+        },
+        { threshold: 0.25 },
+      ).observe(scan);
+    }
+  }
+</script>
+
+<script>
+  "use strict";
+  // Simulated company: one square per asset. Seven attack paths appear one by one.
+  {
+    const ASSETS = 1089;
+    const STARTS = [[0, 0.1], [0, 0.36], [0, 0.62], [0, 0.9], [0.24, 0], [0.46, 1], [0.62, 0]];
+    const CORNERS = 6;
+    const GROW_MS = 900;
+    const STAGGER_MS = 420;
+
+    const field = document.getElementById("field");
+    const canvas = field.querySelector("canvas");
+    const pen = canvas.getContext("2d");
+    const vault = field.querySelector(".vault");
+    const count = vault.querySelector("b");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let width, height, assets, paths;
+    let startedAt = null;
+    let visible = false;
+
+    // Seeded, so the layout is the same on every visit.
+    function seededRandom(seed) {
+      return () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 2 ** 32;
+      };
+    }
+
+    function layout() {
+      width = field.clientWidth;
+      height = field.clientHeight;
+      const density = Math.min(2, devicePixelRatio);
+      canvas.width = width * density;
+      canvas.height = height * density;
+      pen.setTransform(density, 0, 0, density, 0, 0);
+
+      const random = seededRandom(11);
+      const jitter = () => (random() - 0.5) * 0.62;
+      const columns = Math.max(1, Math.round(width / Math.sqrt((width * height) / ASSETS)));
+      const rows = Math.ceil(ASSETS / columns);
+      assets = Array.from({ length: ASSETS }, (_, i) => ({
+        x: (((i % columns) + 0.5 + jitter()) * width) / columns,
+        y: ((Math.floor(i / columns) + 0.5 + jitter()) * height) / rows,
+        shade: random(),
+      }));
+
+      paths = STARTS.map((start, i) => {
+        const points = route(start, i - 3, random);
+        const lengths = [0];
+        for (let k = 1; k < points.length; k++) {
+          lengths.push(lengths[k - 1] + Math.hypot(points[k].x - points[k - 1].x, points[k].y - points[k - 1].y));
+        }
+        return { points, lengths };
+      });
+
+      draw(performance.now());
+    }
+
+    function route([startX, startY], offset, random) {
+      const start = { x: startX * width, y: startY * height };
+      const end = { x: width - vault.offsetWidth, y: height / 2 };
+      const points = [start];
+      for (let k = 1; k < CORNERS; k++) {
+        const u = k / CORNERS;
+        const wantedX = start.x + (end.x - start.x) * u + (random() - 0.5) * width * 0.04;
+        const wantedY =
+          start.y + (end.y + offset * 10 - start.y) * u * u * (3 - 2 * u) + (random() - 0.5) * height * 0.13;
+        const distance = (a) => (a.x - wantedX) ** 2 + (a.y - wantedY) ** 2;
+        points.push(
+          assets.filter((a) => !points.includes(a)).reduce((best, a) => (distance(a) < distance(best) ? a : best)),
+        );
+      }
+      points.push({ x: end.x + 2, y: end.y + offset * 12 });
+      return points;
+    }
+
+    function pointAt({ points, lengths }, distance) {
+      const k = lengths.findIndex((length, i) => i > 0 && distance <= length);
+      if (k === -1) return points.at(-1);
+      const u = (distance - lengths[k - 1]) / (lengths[k] - lengths[k - 1]);
+      return {
+        x: points[k - 1].x + (points[k].x - points[k - 1].x) * u,
+        y: points[k - 1].y + (points[k].y - points[k - 1].y) * u,
+      };
+    }
+
+    function trace(path, distance) {
+      const tip = pointAt(path, distance);
+      pen.beginPath();
+      pen.moveTo(path.points[0].x, path.points[0].y);
+      path.points.forEach((p, k) => {
+        if (k > 0 && path.lengths[k] < distance) pen.lineTo(p.x, p.y);
+      });
+      pen.lineTo(tip.x, tip.y);
+      pen.stroke();
+    }
+
+    function dot({ x, y }, radius) {
+      pen.beginPath();
+      pen.arc(x, y, radius, 0, 7);
+      pen.fill();
+    }
+
+    const easeOut = (u) => 1 - (1 - u) ** 3;
+    const clamp = (u) => Math.min(1, Math.max(0, u));
+
+    function draw(now) {
+      const { color: ink, outlineColor: pathColor } = getComputedStyle(canvas);
+      pen.clearRect(0, 0, width, height);
+
+      pen.fillStyle = ink;
+      for (const { x, y, shade } of assets) {
+        const size = shade > 0.93 ? 6 : 3.4;
+        pen.globalAlpha = 0.3 + shade * 0.35;
+        pen.fillRect(x - size / 2, y - size / 2, size, size);
+      }
+      pen.globalAlpha = 1;
+      pen.lineJoin = pen.lineCap = "round";
+      pen.lineWidth = 4;
+
+      const elapsed = startedAt === null ? 0 : now - startedAt;
+      const grown = paths.map((_, i) => (calm ? 1 : clamp((elapsed - i * STAGGER_MS) / GROW_MS)));
+      paths.forEach((path, i) => drawPath(path, i, grown[i], elapsed, ink, pathColor));
+      count.textContent = grown.filter((g) => g === 1).length;
+    }
+
+    function drawPath(path, i, grown, elapsed, ink, pathColor) {
+      if (grown === 0) return;
+      const total = path.lengths.at(-1);
+      const reach = total * easeOut(grown);
+      pen.strokeStyle = pen.fillStyle = pathColor;
+      trace(path, reach);
+      path.points.slice(1, -1).forEach((p, k) => {
+        if (path.lengths[k + 1] <= reach) dot(p, 5);
+      });
+
+      if (calm || grown < 1) return;
+      const position = (elapsed * 0.11 + i * 130) % (total + 240);
+      if (position >= total) return;
+      pen.fillStyle = ink;
+      dot(pointAt(path, position), 7.5);
+    }
+
+    function loop(now) {
+      if (!visible) return;
+      draw(now);
+      requestAnimationFrame(loop);
+    }
+
+    addEventListener("resize", layout);
+    addEventListener("themechange", () => draw(performance.now()));
+
+    layout();
+    if (!calm) {
+      new IntersectionObserver(
+        ([entry]) => {
+          const wasVisible = visible;
+          visible = entry.isIntersecting;
+          if (!visible || wasVisible) return;
+          startedAt ??= performance.now();
+          requestAnimationFrame(loop);
+        },
+        { threshold: 0.2 },
+      ).observe(field);
+    }
+  }
+</script>
+</body>
+</html>
