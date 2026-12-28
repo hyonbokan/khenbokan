@@ -58,7 +58,6 @@ h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.015em; }
 .block { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .muted { color: var(--muted); font-size: 0.9375rem; }
 
-
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -143,29 +142,132 @@ section.hero { margin-top: -1px; padding-bottom: clamp(2rem, 5vh, 3.5rem); }
 }
 .item p { max-width: 58ch; margin-top: 0.55rem; }
 
-.marks { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap, 4px); }
-.marks i { aspect-ratio: 1; background: var(--fill, var(--ink)); }
-.marks i.open { border: 1.5px solid var(--muted); background: none; }
-
 .bars { display: grid; gap: 0.9rem; list-style: none; }
 .bars li { display: grid; gap: 0.3rem; }
 .bars span { display: flex; justify-content: space-between; font-size: 0.9375rem; font-weight: 650; }
 .bar { height: 1.9rem; background: var(--lane); }
 .bar::before { content: ""; display: block; width: var(--value); height: 100%; background: var(--fill, var(--muted)); }
 
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; list-style: none; }
-.steps li { display: grid; grid-template-rows: 5.6rem auto; gap: 0.7rem; font-weight: 550; line-height: 1.3; }
-.steps div { display: grid; gap: 5px; }
-.areas { grid-template-columns: repeat(4, 1fr); }
-.areas i { background: var(--green); }
-.areas.choice i { border: 1.5px solid var(--muted); background: none; }
-.areas.choice i.picked { border: 0; background: var(--ink); }
-.parallel i:nth-child(1) { background: var(--blue); }
-.parallel i:nth-child(2) { width: 86%; background: var(--orange); }
-.parallel i:nth-child(3) { width: 70%; background: var(--plum); }
+/* Project figures. The base styles draw the finished picture; .live rewinds it and .run plays it. */
 
-.scope { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; list-style: none; }
-.scope li { padding: 0.95rem 1rem; background: var(--lane); font-weight: 550; }
+svg.figure { display: block; width: 100%; overflow: visible; font-size: 13px; }
+.figure text { fill: var(--ink); }
+.figure .strong { font-weight: 650; }
+.figure .lane { fill: var(--lane); }
+.figure .grey { fill: var(--muted); }
+.figure .ink { fill: var(--ink); }
+.figure .blue { fill: var(--blue); }
+.figure .outdated { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.figure rect.box { fill: none; stroke: var(--ink); stroke-width: 2; }
+.figure .line { fill: none; stroke: var(--ink); stroke-width: 2; }
+.figure .blue-line { stroke: var(--blue); }
+.figure .faint { stroke: var(--muted); stroke-width: 1.5; }
+.figure .ring { --name: ring; --ease: ease-in-out; fill: none; stroke-width: 2.5; stroke-dasharray: 1.02 1; }
+.figure .refused { fill: none; stroke: var(--flag); stroke-width: 1.5; }
+.figure .path-line { stroke: var(--path); stroke-width: 4; }
+.figure .funds { fill: none; stroke: var(--ink); stroke-width: 2; }
+.figure .reached { fill: var(--vault); stroke: var(--ink); stroke-width: 2; }
+.figure .on-funds { --name: on-funds; fill: #14152b; text-anchor: middle; }
+
+figure.figure { font-size: 0.9375rem; line-height: 1.35; }
+.figure p { max-width: none; margin: 0; }
+.figure ul { list-style: none; }
+.figure em { font-style: normal; }
+.figure b { font-weight: 650; }
+.figure .pair { display: flex; justify-content: space-between; gap: 1rem; }
+
+.components { position: relative; display: grid; gap: 4px; margin-block: 0.6rem 0.9rem; }
+.components :is(li:not(.pointer), .work) { position: relative; display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; align-items: center; gap: 0.7rem; height: 2.1rem; padding-inline: 0.7rem; background: var(--lane); }
+.components .chosen { font-weight: 600; }
+.components .box { width: 1rem; height: 1rem; border: 1.5px solid var(--muted); }
+.components .tick { position: absolute; left: 0.95rem; top: 0.8rem; width: 0.5rem; height: 0.5rem; background: var(--ink); }
+.components .chosen .work { position: absolute; inset: 0; background: var(--fill); color: #fff; }
+.components .work .box { border-color: #fff; }
+.components .work .tick { background: #fff; }
+.components .pointer { display: none; position: absolute; z-index: 2; left: 0; top: 0; width: 1.1rem; }
+.components .pointer path { fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; }
+.live .components .pointer { display: block; }
+.budget { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; }
+.budget .track { height: 0.8rem; background: var(--lane); }
+.budget i { display: block; width: 25%; height: 100%; background: var(--ink); }
+
+.diff { display: grid; gap: 0.35rem; margin-block: 0.5rem 1.2rem; padding: 0.8rem 0.9rem; background: var(--lane); }
+.diff li { display: flex; align-items: center; gap: 0.6rem; line-height: 1; }
+.diff li span { width: 0.6rem; }
+.text { display: block; height: 0.55rem; background: var(--ink); }
+.diff .old, .notes .gone { color: var(--muted); }
+.diff .old .text, .notes .gone .text { background: var(--muted); opacity: 0.5; }
+.notes { display: grid; gap: 4px; margin-top: 0.5rem; }
+.notes li { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; padding: 0.5rem 0.9rem; border: 1.5px solid var(--lane); }
+.notes .gone { border: 1.5px dashed var(--muted); }
+.notes .new { border-color: var(--green); background: var(--green); color: #fff; }
+.notes .new .text { background: currentColor; }
+
+.options { display: grid; gap: 4px; margin-top: 0.8rem; }
+.options li { position: relative; display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.9rem; border: 1.5px solid var(--lane); }
+.options li > :is(i, b) { width: 0.95rem; height: 0.95rem; border: 1.5px solid var(--muted); border-radius: 50%; }
+.options li > b { position: absolute; border: 0.3rem solid var(--plum); background: #fff; }
+.options b.flash-out { opacity: 0; }
+.options em { margin-left: auto; color: var(--muted); }
+
+.figure.live :is(.fade, .reveal, .move, .refused, .dim, .ring, .rise, .slide, .spend, .draw, .recover, .relink, .flash, .flash-out, .on-funds, .pointer) {
+  animation: var(--name) var(--for, 0.35s) var(--ease, ease-out) var(--at, 0s) both paused;
+}
+.figure.live :is(rect, path) { transform-box: fill-box; }
+.figure.run :is(.fade, .reveal, .move, .refused, .dim, .ring, .rise, .slide, .spend, .draw, .recover, .relink, .flash, .flash-out, .on-funds, .pointer) { animation-play-state: running; }
+
+.fade { --name: fade; }
+.reveal { --name: reveal; --ease: linear; }
+.move { --name: move; --ease: ease-in-out; }
+.refused { --name: refused; }
+.dim { --name: dim; }
+.slide { --name: slide; }
+.flash { --name: flash; --ease: linear; opacity: 0; }
+.flash-out { --name: flash-out; --ease: linear; }
+.draw { --name: draw; --ease: ease-in-out; stroke-dasharray: 1; }
+.rise { --name: rise; transform-origin: bottom; }
+.spend { --name: spend; --ease: linear; transform-origin: left; }
+.recover { --name: recover; --ease: linear; transform-origin: bottom; }
+.relink { --name: relink; --ease: linear; stroke-dasharray: 1; }
+.pointer { --name: pointer; --for: 2.5s; --ease: ease-in-out; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* A candidate waits by its agent, then moves to its place in the report. */
+@keyframes move { from { transform: translate(var(--dx), var(--dy)); } }
+@keyframes refused { from { fill: var(--fill); stroke: var(--fill); } }
+@keyframes ring { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@keyframes dim { from { opacity: 1; background: var(--ink); } }
+@keyframes on-funds { from { fill: var(--ink); } }
+@keyframes slide { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes flash { 0%, 100% { opacity: 0; } 12%, 90% { opacity: 1; } }
+@keyframes flash-out { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rise { from { transform: scaleY(0); } }
+@keyframes spend { from { transform: scaleX(4); } }
+/* The shared server starts, stops responding and is replaced. */
+@keyframes recover {
+  0% { transform: scaleY(0); }
+  12%, 46% { transform: none; opacity: 1; }
+  50%, 74% { transform: none; opacity: 0; }
+  75% { transform: scaleY(0); opacity: 1; }
+  88%, 100% { transform: none; opacity: 1; }
+}
+@keyframes relink {
+  0%, 11% { stroke-dashoffset: 1; }
+  22%, 42% { stroke-dashoffset: 0; opacity: 1; }
+  46%, 82% { stroke-dashoffset: 1; opacity: 1; }
+  100% { stroke-dashoffset: 0; }
+}
+/* Rows are 2.1rem high with a 4px gap; the pointer visits the second, third and fourth. */
+@keyframes pointer {
+  0% { transform: translate(9rem, 13rem); opacity: 0; }
+  12% { opacity: 1; }
+  26%, 32% { transform: translate(1.2rem, calc(3.2rem + 4px)); }
+  48%, 54% { transform: translate(1.2rem, calc(5.3rem + 8px)); }
+  70%, 78% { transform: translate(1.2rem, calc(7.4rem + 12px)); opacity: 1; }
+  100% { transform: translate(5rem, 11rem); opacity: 0; }
+}
 
 .small-items {
   display: grid;
@@ -215,6 +317,11 @@ section.hero { margin-top: -1px; padding-bottom: clamp(2rem, 5vh, 3.5rem); }
 .contact { padding-bottom: 4rem; }
 .contact a { font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 600; letter-spacing: -0.02em; }
 
+/* The figures scale with their column, so narrow columns need larger labels. */
+@media (max-width: 62rem) {
+  svg.figure { font-size: 16.5px; }
+}
+
 @media (max-width: 46rem) {
   :root { --gutter: 1.15rem; }
 
@@ -228,8 +335,6 @@ section.hero { margin-top: -1px; padding-bottom: clamp(2rem, 5vh, 3.5rem); }
   .code { height: 8.5rem; }
   .methods { height: 14rem; }
   .verdicts { height: calc((100vw - 2 * var(--gutter)) * 0.2); }
-
-  .steps { gap: 0.8rem; font-size: 0.9375rem; }
 
   .vault { width: 6rem; height: 7rem; padding-left: 0.8rem; font-size: 0.875rem; }
   .vault b { font-size: 2.3rem; }
